@@ -3,20 +3,15 @@ var textContent = "";
 var codeEditor = null;
 var dropzone = null;
 
-// Elementos do DOM
 var app = document.querySelector("#app");
 var tabsContainer = document.querySelector(".tabs-container");
 var contentArea = document.querySelector("#content-area");
 var parseButton = document.querySelector("#parse-button");
 var createButton = document.querySelector("#create-button");
 
-// Função para abrir o template do contrato em nova guia
 function openContractTemplate(ast) {
-  // Salvar AST no localStorage com timestamp para evitar conflitos
   var storageKey = "contract_ast_" + Date.now();
   localStorage.setItem(storageKey, JSON.stringify(ast));
-
-  // Abrir nova janela com o template
   var templateUrl = "contrato-template.html?data=" + storageKey;
   window.open(templateUrl, "_blank");
 }
@@ -27,7 +22,6 @@ function init() {
 }
 
 function render() {
-  // Tabs já estão no HTML, apenas atualizar classes
   var tabs = tabsContainer.querySelectorAll(".tab");
   tabs.forEach(function (tab) {
     if (tab.dataset.tab === activeTab) {
@@ -94,10 +88,8 @@ function setupEventListeners() {
     });
   });
 
-  // Parse button
   parseButton.addEventListener("click", handleParse);
 
-  // Create button
   if (createButton) {
     createButton.addEventListener("click", function () {
       window.open("contract-generator.html", "_blank");
@@ -127,11 +119,9 @@ function handleParse() {
     return;
   }
 
-  // Primeiro validar sintaxe (erros léxicos e gramaticais)
   var syntaxErrors = ParserWrapper.validateSyntax(textContent);
 
   if (syntaxErrors.length > 0) {
-    // Montar mensagem de erro
     var errorMessages = syntaxErrors.map(function (err) {
       var lineInfo =
         err.line !== undefined && err.line !== null
@@ -146,7 +136,6 @@ function handleParse() {
     return;
   }
 
-  // Se não há erros de sintaxe, validar semântica
   try {
     var ast = ParserWrapper.parse(textContent);
     var semanticErrors = SemanticValidator.validate(ast);
@@ -161,7 +150,6 @@ function handleParse() {
       generatePDF(ast);
     }
   } catch (error) {
-    // Capturar qualquer erro não esperado
     var errorLine =
       error.line !== undefined && error.line !== null
         ? " (linha " + (error.line + 1) + ")"
@@ -172,7 +160,6 @@ function handleParse() {
   }
 }
 
-// Aguardar o carregamento do DOM
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", init);
 } else {

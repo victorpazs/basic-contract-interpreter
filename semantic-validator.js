@@ -27,7 +27,6 @@ var SemanticValidator = {
       errors.push("Seção de Objeto do Contrato ausente.");
     }
 
-    // Validar que cada assinatura corresponde a uma parte existente
     ast.signatures.forEach(function (sig) {
       var correspondingPart = ast.parts.find(function (p) {
         return p.id === sig.id;
@@ -40,7 +39,6 @@ var SemanticValidator = {
             "'. A assinatura deve corresponder a uma parte definida."
         );
       } else {
-        // Validar que o nome da assinatura corresponde ao nome da parte
         var partName = correspondingPart.attributes["nome"];
         var signatureName = sig.attributes["nome"];
 
@@ -63,8 +61,6 @@ var SemanticValidator = {
         }
       }
     });
-
-    // Assinaturas são opcionais - não validamos se todas as partes têm assinaturas
 
     ast.signatures.forEach(function (sig) {
       if (sig.attributes.data) {

@@ -1,6 +1,3 @@
-/**
- * Factory to create the root Contract node.
- */
 function createContractNode(title, content) {
   return {
     type: "contract",
@@ -20,20 +17,14 @@ function createContractNode(title, content) {
   };
 }
 
-/**
- * Factory to create generic sections (Part, Clause, Signature).
- */
 function createSectionNode(type, id, attributes) {
   return {
-    type: type, // 'part', 'clause', 'signature'
-    id: id, // e.g., 'buyer', 'payment'
-    attributes: attributes, // Object { key: value }
+    type: type,
+    id: id,
+    attributes: attributes,
   };
 }
 
-/**
- * Factory to create the Object node (which has no ID).
- */
 function createObjectNode(attributes) {
   return {
     type: "object",

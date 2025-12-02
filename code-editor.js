@@ -11,13 +11,11 @@ function CodeEditor(container, options) {
 CodeEditor.prototype.init = function () {
   var self = this;
 
-  // Configurar Monaco Editor
   if (typeof require !== "undefined") {
     require(["vs/editor/editor.main"], function () {
       self.createEditor();
     });
   } else {
-    // Aguardar o loader.js carregar
     var checkMonaco = setInterval(function () {
       if (typeof monaco !== "undefined") {
         clearInterval(checkMonaco);
@@ -25,7 +23,6 @@ CodeEditor.prototype.init = function () {
       }
     }, 100);
 
-    // Timeout de segurança
     setTimeout(function () {
       clearInterval(checkMonaco);
       if (typeof monaco !== "undefined") {
@@ -41,7 +38,6 @@ CodeEditor.prototype.createEditor = function () {
   this.container.innerHTML = "";
   this.container.className = "editor-wrapper";
 
-  // Criar o editor Monaco
   this.editor = monaco.editor.create(this.container, {
     value: this.value,
     language: "plaintext",
@@ -63,7 +59,6 @@ CodeEditor.prototype.createEditor = function () {
 
   this.model = this.editor.getModel();
 
-  // Listener para mudanças
   var self = this;
   this.editor.onDidChangeModelContent(function () {
     self.value = self.editor.getValue();

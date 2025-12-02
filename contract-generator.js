@@ -1,8 +1,3 @@
-/**
- * Gerador de Contratos DSL
- * Converte dados do formulário para o formato DSL de contratos
- */
-
 var form = document.getElementById("contract-form");
 var resultSection = document.getElementById("result-section");
 var resultContent = document.getElementById("result-content");
@@ -10,39 +5,27 @@ var copyButton = document.getElementById("copy-button");
 var downloadButton = document.getElementById("download-button");
 var clearButton = document.getElementById("clear-button");
 
-/**
- * Formata uma data do formato YYYY-MM-DD para YYYY-MM-DD (mantém formato)
- */
 function formatDate(dateString) {
   if (!dateString) return "";
   return dateString;
 }
 
-/**
- * Formata um número para string, removendo zeros desnecessários
- */
 function formatNumber(num) {
   if (num === null || num === undefined || num === "") return "";
   var numStr = String(num);
-  // Se for número inteiro, retorna sem .0
   if (numStr.endsWith(".0")) {
     return numStr.slice(0, -2);
   }
   return numStr;
 }
 
-/**
- * Gera um atributo no formato DSL
- */
 function generateAttribute(key, value) {
   if (!value || value === "") return "";
 
-  // Se for string, adiciona aspas
   if (typeof value === "string") {
     return "    " + key + ' = "' + value + '";\n';
   }
 
-  // Se for número
   if (typeof value === "number") {
     return "    " + key + " = " + formatNumber(value) + ";\n";
   }
@@ -50,9 +33,6 @@ function generateAttribute(key, value) {
   return "    " + key + " = " + value + ";\n";
 }
 
-/**
- * Gera uma seção de metadados
- */
 function generateMetadados(data) {
   var output = "  // Metadados do contrato\n";
   output += "  clausula metadados {\n";
@@ -76,9 +56,6 @@ function generateMetadados(data) {
   return output;
 }
 
-/**
- * Gera uma seção de parte
- */
 function generateParte(data, parteNum, parteNome) {
   var output = "  // Partes envolvidas no contrato\n";
   output += "  parte " + parteNome + " {\n";
@@ -99,9 +76,6 @@ function generateParte(data, parteNum, parteNome) {
   return output;
 }
 
-/**
- * Gera uma seção de objeto
- */
 function generateObjeto(data) {
   var output = "  // Objeto do contrato\n";
   output += "  objeto {\n";
@@ -127,13 +101,9 @@ function generateObjeto(data) {
   return output;
 }
 
-/**
- * Gera uma cláusula genérica
- */
 function generateClausula(data, clausulaNome, comentario) {
   if (!data || Object.keys(data).length === 0) return "";
 
-  // Verificar se há pelo menos um campo preenchido (ignorando _num e _unidade)
   var hasContent = false;
   for (var key in data) {
     if (
@@ -148,7 +118,6 @@ function generateClausula(data, clausulaNome, comentario) {
     }
   }
 
-  // Verificar também campos compostos
   for (var key in data) {
     if (key.endsWith("_num") && data[key]) {
       hasContent = true;
@@ -164,7 +133,6 @@ function generateClausula(data, clausulaNome, comentario) {
   }
   output += "  clausula " + clausulaNome + " {\n";
 
-  // Processar campos especiais primeiro (campos com unidades)
   var processedKeys = {};
 
   for (var key in data) {
@@ -182,17 +150,14 @@ function generateClausula(data, clausulaNome, comentario) {
     }
   }
 
-  // Processar campos normais
   for (var key in data) {
     if (processedKeys[key]) continue;
 
     if (data[key] !== null && data[key] !== undefined && data[key] !== "") {
-      // Pular campos _num e _unidade que não foram processados acima
       if (key.endsWith("_num") || key.endsWith("_unidade")) {
         continue;
       }
 
-      // Processar números
       if (
         typeof data[key] === "number" ||
         (!isNaN(data[key]) && data[key] !== "")
@@ -213,9 +178,6 @@ function generateClausula(data, clausulaNome, comentario) {
   return output;
 }
 
-/**
- * Gera uma seção de assinatura
- */
 function generateAssinatura(data, assinaturaNome) {
   if (!data || !data.nome) return "";
 
@@ -230,19 +192,14 @@ function generateAssinatura(data, assinaturaNome) {
   return output;
 }
 
-/**
- * Coleta dados do formulário
- */
 function collectFormData() {
   var formData = new FormData(form);
   var data = {};
 
-  // Coletar todos os campos diretamente
   for (var pair of formData.entries()) {
     data[pair[0]] = pair[1];
   }
 
-  // Processar campos específicos
   var contractData = {
     contractName: data.contractName || "compra_venda",
 
@@ -363,23 +320,13 @@ function collectFormData() {
   return contractData;
 }
 
-/**
- * Gera o contrato DSL completo
- */
 function generateContractDSL(data) {
   var output = "contrato " + data.contractName + " {\n\n";
 
-  // Metadados
   output += generateMetadados(data.metadados);
-
-  // Partes
   output += generateParte(data.parte1, 1, "comprador");
   output += generateParte(data.parte2, 2, "vendedor");
-
-  // Objeto
   output += generateObjeto(data.objeto);
-
-  // Cláusulas
   output += generateClausula(
     data.pagamento,
     "pagamento",
@@ -396,8 +343,6 @@ function generateContractDSL(data) {
     "Cláusulas do contrato"
   );
   output += generateClausula(data.devolucao, "devolucao", "");
-
-  // Penalidades
   output += generateClausula(
     data.penalidade_atraso,
     "penalidade_atraso",
@@ -408,11 +353,8 @@ function generateContractDSL(data) {
     "penalidade_rescisao",
     ""
   );
-
-  // Foro
   output += generateClausula(data.foro, "foro", "Foro e legislação");
 
-  // Assinaturas
   if (data.assinatura1 && data.assinatura1.nome) {
     output += "  // Assinaturas digitais\n";
     output += generateAssinatura(data.assinatura1, "comprador");
@@ -426,9 +368,6 @@ function generateContractDSL(data) {
   return output;
 }
 
-/**
- * Manipula o submit do formulário
- */
 form.addEventListener("submit", function (e) {
   e.preventDefault();
 
@@ -437,14 +376,9 @@ form.addEventListener("submit", function (e) {
 
   resultContent.textContent = dsl;
   resultSection.style.display = "block";
-
-  // Scroll para o resultado
   resultSection.scrollIntoView({ behavior: "smooth" });
 });
 
-/**
- * Copia o resultado para área de transferência
- */
 copyButton.addEventListener("click", function () {
   var text = resultContent.textContent;
   navigator.clipboard
@@ -461,9 +395,6 @@ copyButton.addEventListener("click", function () {
     });
 });
 
-/**
- * Faz download do arquivo
- */
 downloadButton.addEventListener("click", function () {
   var text = resultContent.textContent;
   var blob = new Blob([text], { type: "text/plain" });
@@ -477,9 +408,6 @@ downloadButton.addEventListener("click", function () {
   URL.revokeObjectURL(url);
 });
 
-/**
- * Limpa o formulário
- */
 clearButton.addEventListener("click", function () {
   if (confirm("Tem certeza que deseja limpar todos os campos?")) {
     form.reset();

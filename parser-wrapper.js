@@ -7,7 +7,6 @@ var ParserWrapper = {
         );
       }
       var rawAst = contractParser.parse(sourceCode);
-      // estrutura: { type: 'contract', title: string, sections: array }
       return createContractNode(rawAst.title, rawAst.sections);
     } catch (error) {
       var errorInfo = this.extractErrorInfo(error);
