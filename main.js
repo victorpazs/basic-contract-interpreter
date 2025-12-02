@@ -8,6 +8,7 @@ var app = document.querySelector("#app");
 var tabsContainer = document.querySelector(".tabs-container");
 var contentArea = document.querySelector("#content-area");
 var parseButton = document.querySelector("#parse-button");
+var createButton = document.querySelector("#create-button");
 
 // Função para abrir o template do contrato em nova guia
 function openContractTemplate(ast) {
@@ -95,6 +96,13 @@ function setupEventListeners() {
 
   // Parse button
   parseButton.addEventListener("click", handleParse);
+
+  // Create button
+  if (createButton) {
+    createButton.addEventListener("click", function () {
+      window.open("contract-generator.html", "_blank");
+    });
+  }
 }
 
 function generatePDF(ast) {

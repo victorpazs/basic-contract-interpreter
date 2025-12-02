@@ -1,0 +1,408 @@
+/* Estilos específicos para o gerador de contratos */
+
+#generator-app {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+#generator-app .hero-text {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+#contract-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* Nome do contrato - sempre visível */
+.form-group-simple {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group-simple label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.form-group-simple input {
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.form-group-simple input:focus {
+  outline: none;
+  border-color: #646cff;
+  background-color: rgba(100, 108, 255, 0.1);
+}
+
+.form-group-simple input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Accordion Container */
+.accordion-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.accordion-section {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.accordion-section:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.accordion-header {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background-color: transparent;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.accordion-header:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #646cff;
+}
+
+.accordion-icon {
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.accordion-section.active .accordion-content {
+  padding: 1.25rem;
+}
+
+/* Form Grid Simples */
+.form-grid-simple {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.form-grid-simple input,
+.form-grid-simple textarea,
+.form-grid-simple select {
+  padding: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.form-grid-simple input:focus,
+.form-grid-simple textarea:focus,
+.form-grid-simple select:focus {
+  outline: none;
+  border-color: #646cff;
+  background-color: rgba(100, 108, 255, 0.08);
+}
+
+.form-grid-simple input::placeholder,
+.form-grid-simple textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.form-grid-simple textarea {
+  resize: vertical;
+  min-height: 60px;
+  grid-column: 1 / -1;
+}
+
+.form-grid-simple h4 {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Input Group Simples */
+.input-group-simple {
+  display: flex;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+}
+
+.input-group-simple input {
+  flex: 1;
+}
+
+.input-group-simple select {
+  flex: 0 0 auto;
+  min-width: 120px;
+}
+
+/* Botões */
+.button-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.generate-button,
+.clear-button {
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: inherit;
+}
+
+.generate-button {
+  background-color: #42b883;
+  color: white;
+}
+
+.generate-button:hover {
+  background-color: #369870;
+}
+
+.clear-button {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.clear-button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Resultado */
+.result-section {
+  margin-top: 2rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+}
+
+.result-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #42b883;
+  text-align: center;
+}
+
+.result-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.copy-button,
+.download-button {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: inherit;
+}
+
+.copy-button {
+  background-color: #646cff;
+  color: white;
+}
+
+.copy-button:hover {
+  background-color: #535bf2;
+}
+
+.download-button {
+  background-color: #42b883;
+  color: white;
+}
+
+.download-button:hover {
+  background-color: #369870;
+}
+
+.result-content {
+  background-color: #1e1e1e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  #generator-app {
+    padding: 1rem 0.75rem;
+  }
+
+  .form-grid-simple {
+    grid-template-columns: 1fr;
+  }
+
+  .input-group-simple {
+    flex-direction: column;
+  }
+
+  .input-group-simple select {
+    width: 100%;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .button-group button {
+    width: 100%;
+  }
+
+  .result-actions {
+    flex-direction: column;
+  }
+
+  .result-actions button {
+    width: 100%;
+  }
+}
+
+/* Light Mode */
+@media (prefers-color-scheme: light) {
+  .form-group-simple label {
+    color: rgba(0, 0, 0, 0.8);
+  }
+
+  .form-group-simple input {
+    border-color: rgba(0, 0, 0, 0.2);
+    background-color: rgba(0, 0, 0, 0.02);
+    color: rgba(0, 0, 0, 0.9);
+  }
+
+  .form-group-simple input:focus {
+    border-color: #646cff;
+    background-color: rgba(100, 108, 255, 0.05);
+  }
+
+  .form-group-simple input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+  }
+
+  .accordion-section {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .accordion-section:hover {
+    border-color: rgba(0, 0, 0, 0.2);
+  }
+
+  .accordion-header {
+    color: rgba(0, 0, 0, 0.9);
+  }
+
+  .accordion-header:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    color: #646cff;
+  }
+
+  .accordion-icon {
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  .form-grid-simple input,
+  .form-grid-simple textarea,
+  .form-grid-simple select {
+    border-color: rgba(0, 0, 0, 0.15);
+    background-color: rgba(0, 0, 0, 0.02);
+    color: rgba(0, 0, 0, 0.9);
+  }
+
+  .form-grid-simple input:focus,
+  .form-grid-simple textarea:focus,
+  .form-grid-simple select:focus {
+    border-color: #646cff;
+    background-color: rgba(100, 108, 255, 0.05);
+  }
+
+  .form-grid-simple input::placeholder,
+  .form-grid-simple textarea::placeholder {
+    color: rgba(0, 0, 0, 0.35);
+  }
+
+  .form-grid-simple h4 {
+    color: rgba(0, 0, 0, 0.7);
+  }
+
+  .clear-button {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: rgba(0, 0, 0, 0.8);
+    border-color: rgba(0, 0, 0, 0.2);
+  }
+
+  .clear-button:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .result-section {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .result-content {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: rgba(0, 0, 0, 0.9);
+  }
+}

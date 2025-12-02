@@ -72,12 +72,12 @@
   }
 */
 var contract = (function(){
-var o=function(k,v,o,l){for(o=o||{},l=k.length;l--;o[k[l]]=v);return o},$V0=[1,5],$V1=[1,6],$V2=[1,7],$V3=[1,8],$V4=[1,9],$V5=[1,10],$V6=[1,11],$V7=[7,12,13,14,15,16,17,18,27],$V8=[1,15],$V9=[1,16],$Va=[1,17],$Vb=[1,18],$Vc=[9,19,21,22,23],$Vd=[1,29],$Ve=[9,12];
+var o=function(k,v,o,l){for(o=o||{},l=k.length;l--;o[k[l]]=v);return o},$V0=[1,5],$V1=[1,6],$V2=[1,7],$V3=[1,8],$V4=[1,9],$V5=[1,10],$V6=[1,11],$V7=[7,12,13,14,15,16,17,18,27],$V8=[1,15],$V9=[1,16],$Va=[1,17],$Vb=[1,18],$Vc=[9,19,21,22,23],$Vd=[2,17],$Ve=[1,29],$Vf=[9,12];
 var parser = {trace: function trace () { },
 yy: {},
 symbols_: {"error":2,"TextoContrato":3,"Contrato":4,"CHAVE_CONTRATO":5,"IdentificadorOuChave":6,"{":7,"ListaSecoes":8,"}":9,"FIM_ARQUIVO":10,"Secao":11,"IDENTIFICADOR":12,"CHAVE_PAGAMENTO":13,"CHAVE_ENTREGA":14,"CHAVE_GARANTIA":15,"CHAVE_PENALIDADE":16,"CHAVE_FORO":17,"CHAVE_METADADOS":18,"CHAVE_PARTE":19,"ListaAtributos":20,"CHAVE_OBJETO":21,"CHAVE_CLAUSULA":22,"CHAVE_ASSINATURA":23,"Atributo":24,"=":25,"Valor":26,";":27,"TIPO_STRING":28,"TIPO_NUMERO":29,"TIPO_DATA":30,"$accept":0,"$end":1},
 terminals_: {2:"error",5:"CHAVE_CONTRATO",7:"{",9:"}",10:"FIM_ARQUIVO",12:"IDENTIFICADOR",13:"CHAVE_PAGAMENTO",14:"CHAVE_ENTREGA",15:"CHAVE_GARANTIA",16:"CHAVE_PENALIDADE",17:"CHAVE_FORO",18:"CHAVE_METADADOS",19:"CHAVE_PARTE",21:"CHAVE_OBJETO",22:"CHAVE_CLAUSULA",23:"CHAVE_ASSINATURA",25:"=",27:";",28:"TIPO_STRING",29:"TIPO_NUMERO",30:"TIPO_DATA"},
-productions_: [0,[3,1],[4,6],[8,1],[8,2],[6,1],[6,1],[6,1],[6,1],[6,1],[6,1],[6,1],[11,5],[11,4],[11,5],[11,5],[20,1],[20,2],[24,4],[26,1],[26,1],[26,1],[26,2],[26,3]],
+productions_: [0,[3,1],[4,6],[8,0],[8,1],[8,2],[6,1],[6,1],[6,1],[6,1],[6,1],[6,1],[6,1],[11,5],[11,4],[11,5],[11,5],[20,0],[20,1],[20,2],[24,4],[26,1],[26,1],[26,1],[26,2],[26,3]],
 performAction: function anonymous(yytext, yyleng, yylineno, yy, yystate /* action[1] */, $$ /* vstack */, _$ /* lstack */) {
 /* this == yyval */
 
@@ -87,69 +87,75 @@ case 1:
  return this.$ = $$[$0]; 
 break;
 case 2:
- this.$ = { type: 'contract', title: $$[$0-4], sections: $$[$0-2] }; 
+ this.$ = { type: 'contract', title: $$[$0-4], sections: $$[$0-2] || [] }; 
 break;
 case 3:
- this.$ = [$$[$0]]; 
+ this.$ = []; 
 break;
 case 4:
+ this.$ = [$$[$0]]; 
+break;
+case 5:
  this.$ = $$[$0-1]; $$[$0-1].push($$[$0]); 
 break;
-case 5: case 19: case 21:
+case 6: case 21: case 23:
  this.$ = $$[$0]; 
 break;
-case 6:
+case 7:
  this.$ = 'pagamento'; 
 break;
-case 7:
+case 8:
  this.$ = 'entrega'; 
 break;
-case 8:
+case 9:
  this.$ = 'garantia'; 
 break;
-case 9:
+case 10:
  this.$ = 'penalidade'; 
 break;
-case 10:
+case 11:
  this.$ = 'foro'; 
 break;
-case 11:
+case 12:
  this.$ = 'metadados'; 
 break;
-case 12:
- this.$ = { type: 'part', id: $$[$0-3], attributes: $$[$0-1] }; 
-break;
 case 13:
- this.$ = { type: 'object', attributes: $$[$0-1] }; 
+ this.$ = { type: 'part', id: $$[$0-3], attributes: $$[$0-1] || {} }; 
 break;
 case 14:
- this.$ = { type: 'clause', id: $$[$0-3], attributes: $$[$0-1] }; 
+ this.$ = { type: 'object', attributes: $$[$0-1] || {} }; 
 break;
 case 15:
- this.$ = { type: 'signature', id: $$[$0-3], attributes: $$[$0-1] }; 
+ this.$ = { type: 'clause', id: $$[$0-3], attributes: $$[$0-1] || {} }; 
 break;
 case 16:
- this.$ = {}; this.$[$$[$0][0]] = $$[$0][1]; 
+ this.$ = { type: 'signature', id: $$[$0-3], attributes: $$[$0-1] || {} }; 
 break;
 case 17:
- this.$ = $$[$0-1]; this.$[$$[$0][0]] = $$[$0][1]; 
+ this.$ = {}; 
 break;
 case 18:
- this.$ = [$$[$0-3], $$[$0-1]]; 
+ this.$ = {}; this.$[$$[$0][0]] = $$[$0][1]; 
+break;
+case 19:
+ this.$ = $$[$0-1]; this.$[$$[$0][0]] = $$[$0][1]; 
 break;
 case 20:
- this.$ = Number($$[$0]); 
+ this.$ = [$$[$0-3], $$[$0-1]]; 
 break;
 case 22:
+ this.$ = Number($$[$0]); 
+break;
+case 24:
  this.$ = $$[$0-1] + ' ' + $$[$0]; 
 break;
-case 23:
+case 25:
  this.$ = $$[$0-2] + ' ' + $$[$0-1] + ' ' + $$[$0]; 
 break;
 }
 },
-table: [{3:1,4:2,5:[1,3]},{1:[3]},{1:[2,1]},{6:4,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6},{7:[1,12]},o($V7,[2,5]),o($V7,[2,6]),o($V7,[2,7]),o($V7,[2,8]),o($V7,[2,9]),o($V7,[2,10]),o($V7,[2,11]),{8:13,11:14,19:$V8,21:$V9,22:$Va,23:$Vb},{9:[1,19],11:20,19:$V8,21:$V9,22:$Va,23:$Vb},o($Vc,[2,3]),{6:21,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6},{7:[1,22]},{6:23,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6},{6:24,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6},{10:[1,25]},o($Vc,[2,4]),{7:[1,26]},{12:$Vd,20:27,24:28},{7:[1,30]},{7:[1,31]},{1:[2,2]},{12:$Vd,20:32,24:28},{9:[1,33],12:$Vd,24:34},o($Ve,[2,16]),{25:[1,35]},{12:$Vd,20:36,24:28},{12:$Vd,20:37,24:28},{9:[1,38],12:$Vd,24:34},o($Vc,[2,13]),o($Ve,[2,17]),{26:39,28:[1,40],29:[1,41],30:[1,42]},{9:[1,43],12:$Vd,24:34},{9:[1,44],12:$Vd,24:34},o($Vc,[2,12]),{27:[1,45]},{27:[2,19]},{6:46,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6,27:[2,20]},{27:[2,21]},o($Vc,[2,14]),o($Vc,[2,15]),o($Ve,[2,18]),{6:47,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6,27:[2,22]},{27:[2,23]}],
-defaultActions: {2:[2,1],25:[2,2],40:[2,19],42:[2,21],47:[2,23]},
+table: [{3:1,4:2,5:[1,3]},{1:[3]},{1:[2,1]},{6:4,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6},{7:[1,12]},o($V7,[2,6]),o($V7,[2,7]),o($V7,[2,8]),o($V7,[2,9]),o($V7,[2,10]),o($V7,[2,11]),o($V7,[2,12]),{8:13,9:[2,3],11:14,19:$V8,21:$V9,22:$Va,23:$Vb},{9:[1,19],11:20,19:$V8,21:$V9,22:$Va,23:$Vb},o($Vc,[2,4]),{6:21,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6},{7:[1,22]},{6:23,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6},{6:24,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6},{10:[1,25]},o($Vc,[2,5]),{7:[1,26]},{9:$Vd,12:$Ve,20:27,24:28},{7:[1,30]},{7:[1,31]},{1:[2,2]},{9:$Vd,12:$Ve,20:32,24:28},{9:[1,33],12:$Ve,24:34},o($Vf,[2,18]),{25:[1,35]},{9:$Vd,12:$Ve,20:36,24:28},{9:$Vd,12:$Ve,20:37,24:28},{9:[1,38],12:$Ve,24:34},o($Vc,[2,14]),o($Vf,[2,19]),{26:39,28:[1,40],29:[1,41],30:[1,42]},{9:[1,43],12:$Ve,24:34},{9:[1,44],12:$Ve,24:34},o($Vc,[2,13]),{27:[1,45]},{27:[2,21]},{6:46,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6,27:[2,22]},{27:[2,23]},o($Vc,[2,15]),o($Vc,[2,16]),o($Vf,[2,20]),{6:47,12:$V0,13:$V1,14:$V2,15:$V3,16:$V4,17:$V5,18:$V6,27:[2,24]},{27:[2,25]}],
+defaultActions: {2:[2,1],25:[2,2],40:[2,21],42:[2,23],47:[2,25]},
 parseError: function parseError (str, hash) {
     if (hash.recoverable) {
         this.trace(str);

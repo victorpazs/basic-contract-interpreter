@@ -64,20 +64,7 @@ var SemanticValidator = {
       }
     });
 
-    // Validar que todas as partes têm assinaturas correspondentes
-    ast.parts.forEach(function (part) {
-      var correspondingSignature = ast.signatures.find(function (s) {
-        return s.id === part.id;
-      });
-
-      if (!correspondingSignature) {
-        errors.push(
-          "Assinatura ausente: a parte '" +
-            part.id +
-            "' deve ter uma assinatura correspondente."
-        );
-      }
-    });
+    // Assinaturas são opcionais - não validamos se todas as partes têm assinaturas
 
     ast.signatures.forEach(function (sig) {
       if (sig.attributes.data) {

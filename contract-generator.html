@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de Contratos</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="generator-style.css" />
+  </head>
+  <body>
+    <div id="generator-app">
+      <h1 class="hero-text">Gerador de Contratos</h1>
+
+      <form id="contract-form">
+        <!-- Nome do Contrato -->
+        <div class="form-group-simple">
+          <label for="contract-name"
+            >Nome do Contrato <span style="color: #ff4444">*</span></label
+          >
+          <input
+            type="text"
+            id="contract-name"
+            name="contractName"
+            placeholder="compra_venda"
+            required
+          />
+        </div>
+
+        <!-- 2. Parte 1 (Comprador) -->
+        <div class="accordion-section">
+          <button
+            type="button"
+            class="accordion-header"
+            onclick="toggleAccordion(this)"
+          >
+            <span>Comprador</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="form-grid-simple">
+              <input
+                type="text"
+                name="parte1_nome"
+                placeholder="Nome *"
+                required
+              />
+              <input type="text" name="parte1_cpf" placeholder="CPF" />
+              <input
+                type="text"
+                name="parte1_endereco"
+                placeholder="Endereço"
+              />
+              <input type="text" name="parte1_cidade" placeholder="Cidade" />
+              <input
+                type="text"
+                name="parte1_estado"
+                placeholder="Estado"
+                maxlength="2"
+              />
+              <input type="text" name="parte1_cep" placeholder="CEP" />
+              <input
+                type="text"
+                name="parte1_telefone"
+                placeholder="Telefone"
+              />
+              <input type="email" name="parte1_email" placeholder="Email" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Parte 2 (Vendedor) -->
+        <div class="accordion-section">
+          <button
+            type="button"
+            class="accordion-header"
+            onclick="toggleAccordion(this)"
+          >
+            <span>Vendedor</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="form-grid-simple">
+              <input
+                type="text"
+                name="parte2_nome"
+                placeholder="Nome/Razão Social *"
+                required
+              />
+              <input
+                type="text"
+                name="parte2_razao_social"
+                placeholder="Razão Social"
+              />
+              <input type="text" name="parte2_cnpj" placeholder="CNPJ" />
+              <input
+                type="text"
+                name="parte2_endereco"
+                placeholder="Endereço"
+              />
+              <input type="text" name="parte2_cidade" placeholder="Cidade" />
+              <input
+                type="text"
+                name="parte2_estado"
+                placeholder="Estado"
+                maxlength="2"
+              />
+              <input type="text" name="parte2_cep" placeholder="CEP" />
+              <input
+                type="text"
+                name="parte2_telefone"
+                placeholder="Telefone"
+              />
+              <input type="email" name="parte2_email" placeholder="Email" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Objeto do Contrato -->
+        <div class="accordion-section">
+          <button
+            type="button"
+            class="accordion-header"
+            onclick="toggleAccordion(this)"
+          >
+            <span>Objeto do Contrato</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="form-grid-simple">
+              <input
+                type="text"
+                name="objeto_bem"
+                placeholder="Bem (ex: Smartphone modelo XYZ) *"
+                required
+              />
+              <input type="text" name="objeto_marca" placeholder="Marca" />
+              <input type="text" name="objeto_modelo" placeholder="Modelo" />
+              <textarea
+                name="objeto_descricao"
+                placeholder="Descrição"
+                rows="2"
+              ></textarea>
+              <input
+                type="text"
+                name="objeto_numero_serie"
+                placeholder="Número de Série"
+              />
+              <input
+                type="number"
+                step="0.01"
+                name="objeto_valor"
+                placeholder="Valor *"
+                required
+              />
+              <input
+                type="number"
+                name="objeto_quantidade"
+                placeholder="Quantidade"
+                value="1"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Pagamento -->
+        <div class="accordion-section">
+          <button
+            type="button"
+            class="accordion-header"
+            onclick="toggleAccordion(this)"
+          >
+            <span>Pagamento</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="form-grid-simple">
+              <input
+                type="text"
+                name="pagamento_forma_pagamento"
+                placeholder="Forma de Pagamento"
+              />
+              <input
+                type="number"
+                name="pagamento_parcelas"
+                placeholder="Parcelas"
+              />
+              <input
+                type="number"
+                step="0.01"
+                name="pagamento_valor_parcela"
+                placeholder="Valor da Parcela"
+              />
+              <input type="date" name="pagamento_primeira_parcela" />
+              <input
+                type="number"
+                step="0.01"
+                name="pagamento_juros"
+                placeholder="Juros (%)"
+              />
+              <input
+                type="number"
+                step="0.01"
+                name="pagamento_multa_atraso"
+                placeholder="Multa por Atraso (%)"
+              />
+              <input
+                type="number"
+                step="0.01"
+                name="pagamento_desconto_pagamento_vista"
+                placeholder="Desconto à Vista"
+              />
+              <div class="input-group-simple">
+                <input
+                  type="number"
+                  name="pagamento_prazo_num"
+                  placeholder="Prazo"
+                />
+                <select name="pagamento_prazo_unidade">
+                  <option value="dias">dias</option>
+                  <option value="meses">meses</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Entrega -->
+        <div class="accordion-section">
+          <button
+            type="button"
+            class="accordion-header"
+            onclick="toggleAccordion(this)"
+          >
+            <span>Entrega</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="form-grid-simple">
+              <div class="input-group-simple">
+                <input
+                  type="number"
+                  name="entrega_prazo_num"
+                  placeholder="Prazo"
+                />
+                <input
+                  type="text"
+                  name="entrega_prazo_unidade"
+                  placeholder="dias úteis"
+                />
+              </div>
+              <input
+                type="text"
+                name="entrega_local_entrega"
+                placeholder="Local de Entrega"
+              />
+              <input
+                type="text"
+                name="entrega_responsavel_entrega"
+                placeholder="Responsável"
+              />
+              <input
+                type="number"
+                step="0.01"
+                name="entrega_frete"
+                placeholder="Frete"
+              />
+              <input
+                type="number"
+                step="0.01"
+                name="entrega_seguro"
+                placeholder="Seguro"
+              />
+              <input
+                type="text"
+                name="entrega_embalagem"
+                placeholder="Embalagem"
+              />
+              <input
+                type="text"
+                name="entrega_responsavel_danos"
+                placeholder="Responsável por Danos"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Seções Expansíveis -->
+        <div class="accordion-container">
+          <!-- 1. Metadados -->
+          <div class="accordion-section">
+            <button
+              type="button"
+              class="accordion-header"
+              onclick="toggleAccordion(this)"
+            >
+              <span>Metadados</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="form-grid-simple">
+                <input
+                  type="text"
+                  name="numero"
+                  placeholder="Número (ex: CV-2024-001)"
+                />
+                <input type="date" name="data_inicio" />
+                <input type="date" name="data_termino" />
+                <input
+                  type="text"
+                  name="local"
+                  placeholder="Local (ex: São Paulo, SP)"
+                />
+                <div class="input-group-simple">
+                  <input type="number" name="vigencia_num" placeholder="30" />
+                  <select name="vigencia_unidade">
+                    <option value="dias">dias</option>
+                    <option value="meses">meses</option>
+                    <option value="anos">anos</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Garantia -->
+          <div class="accordion-section">
+            <button
+              type="button"
+              class="accordion-header"
+              onclick="toggleAccordion(this)"
+            >
+              <span>Garantia</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="form-grid-simple">
+                <div class="input-group-simple">
+                  <input
+                    type="number"
+                    name="garantia_prazo_num"
+                    placeholder="Prazo"
+                  />
+                  <select name="garantia_prazo_unidade">
+                    <option value="ano">ano</option>
+                    <option value="meses">meses</option>
+                    <option value="dias">dias</option>
+                  </select>
+                </div>
+                <input
+                  type="text"
+                  name="garantia_cobertura"
+                  placeholder="Cobertura"
+                />
+                <input
+                  type="text"
+                  name="garantia_responsavel_garantia"
+                  placeholder="Responsável"
+                />
+                <input type="text" name="garantia_tipo" placeholder="Tipo" />
+                <textarea
+                  name="garantia_procedimento"
+                  placeholder="Procedimento"
+                  rows="2"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Devolução -->
+          <div class="accordion-section">
+            <button
+              type="button"
+              class="accordion-header"
+              onclick="toggleAccordion(this)"
+            >
+              <span>Devolução</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="form-grid-simple">
+                <div class="input-group-simple">
+                  <input
+                    type="number"
+                    name="devolucao_prazo_devolucao_num"
+                    placeholder="Prazo"
+                  />
+                  <select name="devolucao_prazo_devolucao_unidade">
+                    <option value="dias">dias</option>
+                  </select>
+                </div>
+                <textarea
+                  name="devolucao_condicoes"
+                  placeholder="Condições"
+                  rows="2"
+                ></textarea>
+                <input
+                  type="text"
+                  name="devolucao_reembolso"
+                  placeholder="Reembolso"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Penalidade por Atraso -->
+          <div class="accordion-section">
+            <button
+              type="button"
+              class="accordion-header"
+              onclick="toggleAccordion(this)"
+            >
+              <span>Penalidade por Atraso</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="form-grid-simple">
+                <input
+                  type="text"
+                  name="penalidade_atraso_tipo"
+                  placeholder="Tipo"
+                />
+                <input
+                  type="number"
+                  step="0.01"
+                  name="penalidade_atraso_percentual"
+                  placeholder="Percentual (%)"
+                />
+                <input
+                  type="number"
+                  step="0.01"
+                  name="penalidade_atraso_multa"
+                  placeholder="Multa"
+                />
+                <input
+                  type="number"
+                  step="0.01"
+                  name="penalidade_atraso_juros_diarios"
+                  placeholder="Juros Diários (%)"
+                />
+                <input
+                  type="text"
+                  name="penalidade_atraso_rescisao"
+                  placeholder="Rescisão"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 10. Penalidade por Rescisão -->
+          <div class="accordion-section">
+            <button
+              type="button"
+              class="accordion-header"
+              onclick="toggleAccordion(this)"
+            >
+              <span>Penalidade por Rescisão</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="form-grid-simple">
+                <input
+                  type="text"
+                  name="penalidade_rescisao_tipo"
+                  placeholder="Tipo"
+                />
+                <input
+                  type="number"
+                  step="0.01"
+                  name="penalidade_rescisao_percentual"
+                  placeholder="Percentual (%)"
+                />
+                <input
+                  type="number"
+                  step="0.01"
+                  name="penalidade_rescisao_indenizacao"
+                  placeholder="Indenização"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 11. Foro -->
+          <div class="accordion-section">
+            <button
+              type="button"
+              class="accordion-header"
+              onclick="toggleAccordion(this)"
+            >
+              <span>Foro</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="form-grid-simple">
+                <input
+                  type="text"
+                  name="foro_lei_aplicavel"
+                  placeholder="Lei Aplicável"
+                />
+                <input
+                  type="text"
+                  name="foro_foro_competente"
+                  placeholder="Foro Competente"
+                />
+                <select name="foro_arbitragem">
+                  <option value="Não">Arbitragem: Não</option>
+                  <option value="Sim">Arbitragem: Sim</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12. Assinaturas -->
+          <div class="accordion-section">
+            <button
+              type="button"
+              class="accordion-header"
+              onclick="toggleAccordion(this)"
+            >
+              <span>Assinaturas</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="form-grid-simple">
+                <h4 style="grid-column: 1 / -1; margin: 0.5rem 0">Parte 1</h4>
+                <input type="text" name="assinatura1_nome" placeholder="Nome" />
+                <input type="date" name="assinatura1_data" />
+                <input
+                  type="text"
+                  name="assinatura1_hash"
+                  placeholder="Hash (SHA256:...)"
+                  style="grid-column: 1 / -1"
+                />
+
+                <h4 style="grid-column: 1 / -1; margin: 1rem 0 0.5rem 0">
+                  Parte 2
+                </h4>
+                <input type="text" name="assinatura2_nome" placeholder="Nome" />
+                <input type="date" name="assinatura2_data" />
+                <input
+                  type="text"
+                  name="assinatura2_hash"
+                  placeholder="Hash (SHA256:...)"
+                  style="grid-column: 1 / -1"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="generate-button">
+            Gerar Contrato DSL
+          </button>
+          <button type="button" class="clear-button" id="clear-button">
+            Limpar
+          </button>
+        </div>
+      </form>
+
+      <!-- Resultado -->
+      <div id="result-section" class="result-section" style="display: none">
+        <h2>Contrato Gerado</h2>
+        <div class="result-actions">
+          <button class="copy-button" id="copy-button">Copiar</button>
+          <button class="download-button" id="download-button">Download</button>
+        </div>
+        <pre id="result-content" class="result-content"></pre>
+      </div>
+    </div>
+
+    <script>
+      function toggleAccordion(button) {
+        var section = button.parentElement;
+        var content = section.querySelector(".accordion-content");
+        var icon = button.querySelector(".accordion-icon");
+
+        section.classList.toggle("active");
+
+        if (section.classList.contains("active")) {
+          content.style.maxHeight = content.scrollHeight + "px";
+          icon.textContent = "▲";
+        } else {
+          content.style.maxHeight = "0";
+          icon.textContent = "▼";
+        }
+      }
+    </script>
+    <script src="contract-generator.js"></script>
+  </body>
+</html>

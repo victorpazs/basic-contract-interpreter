@@ -59,6 +59,9 @@
 /* Define o símbolo inicial da gramática */
 %start TextoContrato
 
+/* Precedência para resolver conflitos shift/reduce */
+%left '}'
+
 %%
 
 /* ============================================
@@ -76,15 +79,17 @@ TextoContrato
    ============================================ */
 Contrato
     : CHAVE_CONTRATO IdentificadorOuChave '{' ListaSecoes '}' FIM_ARQUIVO
-        { $$ = { type: 'contract', title: $2, sections: $4 }; }  /* Cria nó AST: tipo, título e lista de seções */
+        { $$ = { type: 'contract', title: $2, sections: $4 || [] }; }  /* Cria nó AST: tipo, título e lista de seções (pode ser vazia) */
     ;
 
 /* ============================================
    LISTA DE SEÇÕES
-   Uma ou mais seções (partes, objeto, cláusulas, assinaturas)
+   Zero ou mais seções (partes, objeto, cláusulas, assinaturas)
    ============================================ */
 ListaSecoes
-    : Secao
+    : /* vazio - lista pode ser vazia */
+        { $$ = []; }
+    | Secao
         { $$ = [$1]; }  /* Primeira seção: cria array com um elemento */
     | ListaSecoes Secao
         { $$ = $1; $1.push($2); }  /* Seções subsequentes: adiciona ao array existente */
@@ -114,32 +119,35 @@ IdentificadorOuChave
 /* ============================================
    TIPOS DE SEÇÃO
    Define os diferentes tipos de seções do contrato
+   Todas as seções são opcionais e podem ter atributos vazios
    ============================================ */
 Secao
-    /* Seção de Parte: ex: parte comprador { ... } */
+    /* Seção de Parte: ex: parte comprador { ... } ou parte comprador */
     : CHAVE_PARTE IdentificadorOuChave '{' ListaAtributos '}'
-        { $$ = { type: 'part', id: $2, attributes: $4 }; }  /* Cria nó AST para parte com ID e atributos */
+        { $$ = { type: 'part', id: $2, attributes: $4 || {} }; }  /* Cria nó AST para parte com ID e atributos (pode ser vazio) */
     
-    /* Seção de Objeto: ex: objeto { ... } */
+    /* Seção de Objeto: ex: objeto { ... } ou objeto */
     | CHAVE_OBJETO '{' ListaAtributos '}'
-        { $$ = { type: 'object', attributes: $3 }; }  /* Cria nó AST para objeto (sem ID) */
+        { $$ = { type: 'object', attributes: $3 || {} }; }  /* Cria nó AST para objeto (sem ID, atributos podem ser vazios) */
     
-    /* Seção de Cláusula: ex: clausula pagamento { ... } */
+    /* Seção de Cláusula: ex: clausula pagamento { ... } ou clausula pagamento */
     /* Permite usar palavras-chave como identificadores: clausula pagamento, clausula entrega, etc. */
     | CHAVE_CLAUSULA IdentificadorOuChave '{' ListaAtributos '}'
-        { $$ = { type: 'clause', id: $2, attributes: $4 }; }  /* Cria nó AST para cláusula com ID e atributos */
+        { $$ = { type: 'clause', id: $2, attributes: $4 || {} }; }  /* Cria nó AST para cláusula com ID e atributos (pode ser vazio) */
     
-    /* Seção de Assinatura: ex: assinatura comprador { ... } */
+    /* Seção de Assinatura: ex: assinatura comprador { ... } ou assinatura comprador */
     | CHAVE_ASSINATURA IdentificadorOuChave '{' ListaAtributos '}'
-        { $$ = { type: 'signature', id: $2, attributes: $4 }; }  /* Cria nó AST para assinatura com ID e atributos */
+        { $$ = { type: 'signature', id: $2, attributes: $4 || {} }; }  /* Cria nó AST para assinatura com ID e atributos (pode ser vazio) */
     ;
 
 /* ============================================
    LISTA DE ATRIBUTOS
-   Um ou mais atributos dentro de uma seção
+   Zero ou mais atributos dentro de uma seção
    ============================================ */
 ListaAtributos
-    : Atributo
+    : /* vazio - lista pode ser vazia */
+        { $$ = {}; }
+    | Atributo
         { $$ = {}; $$[$1[0]] = $1[1]; }  /* Primeiro atributo: cria objeto com chave-valor */
     | ListaAtributos Atributo
         { $$ = $1; $$[$2[0]] = $2[1]; }  /* Atributos subsequentes: adiciona ao objeto existente */
