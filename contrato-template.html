@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contrato</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Times New Roman", serif;
+        line-height: 1.6;
+        color: #333;
+        background: #fff;
+        padding: 40px;
+        max-width: 210mm;
+        margin: 0 auto;
+      }
+
+      @media print {
+        body {
+          padding: 20px;
+        }
+        .no-print {
+          display: none;
+        }
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 20px;
+      }
+
+      .title {
+        font-size: 24px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .section {
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-size: 16px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 5px;
+      }
+
+      .part-section {
+        margin-bottom: 20px;
+      }
+
+      .part-title {
+        font-size: 14px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .attribute {
+        margin-bottom: 8px;
+        margin-left: 20px;
+      }
+
+      .attribute-label {
+        font-weight: bold;
+        text-transform: capitalize;
+      }
+
+      .clause {
+        margin-bottom: 20px;
+      }
+
+      .clause-title {
+        font-size: 14px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .signatures {
+        margin-top: 60px;
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+      }
+
+      .signature-block {
+        text-align: center;
+        margin: 20px;
+        min-width: 200px;
+      }
+
+      .signature-line {
+        border-top: 2px solid #000;
+        margin-top: 60px;
+        padding-top: 5px;
+        margin-bottom: 10px;
+      }
+
+      .signature-name {
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      .signature-hash {
+        font-size: 10px;
+        color: #666;
+        margin-top: 5px;
+        word-break: break-all;
+      }
+
+      .footer {
+        margin-top: 40px;
+        text-align: right;
+        font-size: 10px;
+        color: #666;
+        border-top: 1px solid #ccc;
+        padding-top: 10px;
+      }
+
+      .print-button {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 12px 24px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+      }
+
+      .print-button:hover {
+        background: #0056b3;
+      }
+
+      .value-currency {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="contract-content"></div>
+
+    <button class="print-button no-print" onclick="window.print()">
+      Imprimir / Salvar como PDF
+    </button>
+
+    <script>
+      // Obter dados da URL
+      var urlParams = new URLSearchParams(window.location.search);
+      var dataKey = urlParams.get("data");
+
+      if (!dataKey) {
+        document.getElementById("contract-content").innerHTML =
+          "<p>Erro: Dados do contrato não encontrados.</p>";
+      } else {
+        // Carregar AST do localStorage
+        var astJson = localStorage.getItem(dataKey);
+
+        if (!astJson) {
+          document.getElementById("contract-content").innerHTML =
+            "<p>Erro: Dados do contrato não encontrados no armazenamento.</p>";
+        } else {
+          try {
+            var ast = JSON.parse(astJson);
+            renderContract(ast);
+            // Limpar localStorage após uso
+            localStorage.removeItem(dataKey);
+          } catch (error) {
+            document.getElementById("contract-content").innerHTML =
+              "<p>Erro ao processar dados do contrato: " +
+              error.message +
+              "</p>";
+          }
+        }
+      }
+
+      function renderContract(ast) {
+        var content = document.getElementById("contract-content");
+        var html = "";
+
+        // Título do contrato
+        var title = ast.title
+          ? ast.title.toUpperCase().replace(/_/g, " ")
+          : "CONTRATO";
+        html += '<div class="header">';
+        html += '<div class="title">CONTRATO DE ' + title + "</div>";
+        html += "</div>";
+
+        // Seção de Partes
+        if (ast.parts && ast.parts.length > 0) {
+          html += '<div class="section">';
+          html += '<div class="section-title">PARTES CONTRATANTES</div>';
+
+          ast.parts.forEach(function (part) {
+            html += '<div class="part-section">';
+            html +=
+              '<div class="part-title">' +
+              (part.id ? part.id.toUpperCase().replace(/_/g, " ") : "") +
+              "</div>";
+
+            if (part.attributes) {
+              Object.keys(part.attributes).forEach(function (key) {
+                var value = part.attributes[key];
+                var label =
+                  key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, " ");
+                html += '<div class="attribute">';
+                html +=
+                  '<span class="attribute-label">' +
+                  label +
+                  ":</span> " +
+                  value;
+                html += "</div>";
+              });
+            }
+
+            html += "</div>";
+          });
+
+          html += "</div>";
+        }
+
+        // Seção de Objetos
+        if (ast.objects && ast.objects.length > 0) {
+          html += '<div class="section">';
+          html += '<div class="section-title">OBJETO DO CONTRATO</div>';
+
+          ast.objects.forEach(function (obj) {
+            if (obj.attributes) {
+              Object.keys(obj.attributes).forEach(function (key) {
+                var value = obj.attributes[key];
+                var label =
+                  key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, " ");
+
+                // Formatar valores numéricos como moeda se for o campo "valor"
+                if (key === "valor" && typeof value === "number") {
+                  value =
+                    '<span class="value-currency">R$ ' +
+                    value.toFixed(2).replace(".", ",") +
+                    "</span>";
+                }
+
+                html += '<div class="attribute">';
+                html +=
+                  '<span class="attribute-label">' +
+                  label +
+                  ":</span> " +
+                  value;
+                html += "</div>";
+              });
+            }
+          });
+
+          html += "</div>";
+        }
+
+        // Seção de Cláusulas
+        if (ast.clauses && ast.clauses.length > 0) {
+          html += '<div class="section">';
+          html += '<div class="section-title">CLÁUSULAS</div>';
+
+          ast.clauses.forEach(function (clause, index) {
+            html += '<div class="clause">';
+            var clauseTitle = clause.id
+              ? clause.id.toUpperCase().replace(/_/g, " ")
+              : "Cláusula " + (index + 1);
+            html += '<div class="clause-title">' + clauseTitle + "</div>";
+
+            if (clause.attributes) {
+              Object.keys(clause.attributes).forEach(function (key) {
+                var value = clause.attributes[key];
+                var label =
+                  key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, " ");
+
+                // Formatar valores monetários
+                if (
+                  (key === "valor" ||
+                    key === "juros" ||
+                    key === "multa" ||
+                    key === "desconto" ||
+                    key === "frete" ||
+                    key === "seguro" ||
+                    key === "indenizacao" ||
+                    key === "valor_parcela") &&
+                  typeof value === "number"
+                ) {
+                  value =
+                    '<span class="value-currency">R$ ' +
+                    value.toFixed(2).replace(".", ",") +
+                    "</span>";
+                } else if (
+                  (key === "percentual" || key === "multa_atraso") &&
+                  typeof value === "number"
+                ) {
+                  value = value + "%";
+                }
+
+                html += '<div class="attribute">';
+                html +=
+                  '<span class="attribute-label">' +
+                  label +
+                  ":</span> " +
+                  value;
+                html += "</div>";
+              });
+            }
+
+            html += "</div>";
+          });
+
+          html += "</div>";
+        }
+
+        // Seção de Assinaturas
+        if (ast.signatures && ast.signatures.length > 0) {
+          html += '<div class="section">';
+          html += '<div class="section-title">ASSINATURAS</div>';
+          html += '<div class="signatures">';
+
+          ast.signatures.forEach(function (signature) {
+            if (signature.attributes) {
+              var nome = signature.attributes.nome || "";
+              var data = signature.attributes.data || "";
+              var hash = signature.attributes.hash || "";
+
+              html += '<div class="signature-block">';
+              html += '<div class="signature-line"></div>';
+              html += '<div class="signature-name">' + nome + "</div>";
+              if (data) {
+                html += "<div>Data: " + data + "</div>";
+              }
+              if (hash) {
+                html += '<div class="signature-hash">Hash: ' + hash + "</div>";
+              }
+              html += "</div>";
+            }
+          });
+
+          html += "</div>";
+          html += "</div>";
+        }
+
+        // Rodapé
+        html += '<div class="footer">';
+        html +=
+          "Documento gerado em " +
+          new Date().toLocaleDateString("pt-BR") +
+          " às " +
+          new Date().toLocaleTimeString("pt-BR");
+        html += "</div>";
+
+        content.innerHTML = html;
+      }
+    </script>
+  </body>
+</html>

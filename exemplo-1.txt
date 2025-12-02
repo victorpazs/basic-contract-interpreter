@@ -1,0 +1,121 @@
+contrato compra_venda {
+
+  // Metadados do contrato
+  clausula metadados {
+    numero = "CV-2024-001";
+    data_inicio = 2024-04-17;
+    data_termino = 2024-05-17;
+    local = "São Paulo, SP";
+    vigencia = 30 dias;
+  }
+
+  // Partes envolvidas no contrato
+  parte comprador {
+    nome = "João Silva";
+    endereco = "Rua Principal, 123, Centro";
+    cidade = "São Paulo";
+    estado = "SP";
+    CEP = "01234-567";
+    CPF = "123.456.789-00";
+    telefone = "(11) 98765-4321";
+    email = "joao.silva@email.com";
+  }
+
+  parte vendedor {
+    nome = "Empresa XPTO";
+    razao_social = "XPTO Comércio e Serviços Ltda";
+    endereco = "Avenida Brasil, 456, Jardim América";
+    cidade = "São Paulo";
+    estado = "SP";
+    CEP = "01234-890";
+    CNPJ = "00.000.000/0001-00";
+    telefone = "(11) 3456-7890";
+    email = "vendas@xpto.com.br";
+  }
+
+  // Objeto do contrato
+  objeto {
+    bem = "Smartphone modelo XYZ";
+    marca = "ABC";
+    modelo = "XYZ Pro 128GB";
+    descricao = "Cor preto, 128GB de armazenamento, tela de 6.5 polegadas";
+    numero_serie = "ABC123456789";
+    valor = 1500.00;
+    quantidade = 1;
+  }
+
+  // Condições de pagamento detalhadas
+  clausula pagamento {
+    forma_pagamento = "Cartão de crédito";
+    parcelas = 3;
+    valor_parcela = 500.00;
+    primeira_parcela = 2024-04-17;
+    juros = 0.00;
+    multa_atraso = 2.00;
+    desconto_pagamento_vista = 50.00;
+    prazo = 30 dias;
+  }
+
+  // Condições de entrega detalhadas
+  clausula entrega {
+    prazo = 5 dias úteis;
+    local_entrega = "Endereço do comprador";
+    responsavel_entrega = "Vendedor";
+    frete = 25.00;
+    seguro = 15.00;
+    embalagem = "Caixa original com proteção";
+    responsavel_danos = "Transportadora";
+  }
+
+  // Cláusulas do contrato
+  clausula garantia {
+    prazo = 1 ano;
+    cobertura = "Defeitos de fabricação";
+    responsavel_garantia = "Fabricante";
+    tipo = "Garantia legal e contratual";
+    procedimento = "Contato imediato com suporte técnico";
+  }
+
+  clausula devolucao {
+    prazo_devolucao = 7 dias;
+    condicoes = "Produto em perfeito estado, com embalagem original";
+    reembolso = "Integral";
+  }
+
+  // Penalidades
+  clausula penalidade_atraso {
+    tipo = "Multa por atraso no pagamento";
+    percentual = 2.00;
+    multa = 30.00;
+    juros_diarios = 0.033;
+    rescisao = "Após 30 dias de atraso";
+  }
+
+  clausula penalidade_rescisao {
+    tipo = "Multa por rescisão unilateral";
+    percentual = 10.00;
+    indenizacao = 150.00;
+  }
+
+  // Foro e legislação
+  clausula foro {
+    lei_aplicavel = "Código de Defesa do Consumidor e Código Civil";
+    foro_competente = "Foro da Comarca de São Paulo, SP";
+    arbitragem = "Não";
+  }
+
+  // Assinaturas digitais
+  assinatura comprador {
+    nome = "João Silva";
+    data = 2024-04-17;
+    hash = "SHA256:abcdefghijklmnopqrstuvwxyz0123456789";
+  }
+
+  assinatura vendedor {
+    nome = "Empresa XPTO";
+    data = 2024-04-17;
+    hash = "SHA256:ABCDEFGHIJKLMNOPQRSTUVWXYZ9876543210";
+  }
+
+}
+

@@ -1,0 +1,56 @@
+contrato compra_venda {
+
+  // Partes envolvidas no contrato
+  parte comprador {
+    nome = "João Silva";
+    endereco = "Rua Principal, 123";
+    CPF = "123.456.789-00";
+  }
+
+  parte vendedor {
+    nome = "Empresa XPTO";
+    endereco = "Avenida Brasil, 456";
+    CNPJ = "00.000.000/0001-00";
+  }
+
+  // Objeto do contrato
+  objeto {
+    bem = "Smartphone modelo XYZ";
+    marca = "ABC";
+    descricao = "Cor preto, 128GB de armazenamento";
+    valor = 1500.00;
+  }
+
+  // Cláusulas do contrato
+  clausula pagamento {
+    prazo = 30 dias;
+    forma_pagamento = "Cartão de crédito";
+  }
+
+  clausula entrega {
+    prazo = 5 dias úteis;
+    local_entrega = "Endereço do comprador";
+    responsavel_entrega = "Vendedor";
+  }
+
+  clausula garantia {
+    prazo = 1 ano;
+    cobertura = "Defeitos de fabricação";
+    responsavel_garantia = "Fabricante";
+  }
+
+  // Assinaturas digitais
+  assinatura comprador {
+    nome = "João Silva";
+    data = 2024-04-17;
+    hash = "SHA256:abcdefghijklmnopqrstuvwxyz0123456789";
+  }
+
+  assinatura vendedor {
+    nome = "Empresa XPTO";
+    data = 2024-04-17;
+    hash = "SHA256:ABCDEFGHIJKLMNOPQRSTUVWXYZ9876543210";
+  }
+
+}
+
